@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">TaskFlow</span>
+        </div>
+        <div class="task-counter">
+          <span id="pendingCount">0</span>
+          <span class="counter-label">pending</span>
+        </div>
+      </div>
+      <h1 class="headline">Your day,<br /><em>organised.</em></h1>
+    </header>
+
+    <!-- Input Card -->
+    <div class="input-card">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        maxlength="120"
+      />
+      <button id="addBtn" onclick="addTask()">
+        <span class="btn-icon">+</span>
+        <span class="btn-label">Add</span>
+      </button>
+    </div>
+
+    <!-- Pending Tasks -->
+    <section class="task-section" id="pendingSection">
+      <div class="section-header">
+        <h2>Pending</h2>
+        <span class="section-pill pending-pill" id="pendingPill">0</span>
+      </div>
+      <ul class="task-list" id="pendingList">
+        <li class="empty-state" id="pendingEmpty">
+          <span class="empty-icon">🎯</span>
+          <span>No tasks yet — add one above!</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Completed Tasks -->
+    <section class="task-section" id="completedSection">
+      <div class="section-header">
+        <h2>Completed</h2>
+        <span class="section-pill done-pill" id="completedPill">0</span>
+      </div>
+      <ul class="task-list" id="completedList">
+        <li class="empty-state" id="completedEmpty">
+          <span class="empty-icon">🏆</span>
+          <span>Complete a task to see it here!</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
